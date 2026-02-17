@@ -1,95 +1,14 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<title>Определение показателя преломления</title>
-<style>
-    body {
-        background: #f0f0f0;
-        font-family: Arial, sans-serif;
-        text-align: center;
-        padding: 50px;
-    }
-    h1 {
-        color: #d16ba5;
-    }
-    .container {
-        display: inline-block;
-        background: #ffffff;
-        padding: 20px;
-        border-radius: 10px;
-        box-shadow: 0 0 15px rgba(0,0,0,0.3);
-    }
-    select, input {
-        font-size: 16px;
-        padding: 5px;
-        margin: 10px;
-    }
-    #result {
-        margin-top: 20px;
-        font-size: 18px;
-        color: #333;
-    }
-    img {
-        width: 300px;
-        margin-top: 20px;
-    }
-</style>
-</head>
-<body>
-
-<h1>Определение показателя преломления вещества</h1>
-
-<div class="container">
-    <label>Выберите вещество:</label>
-    <select id="material">
-        <option value="glass">Стекло</option>
-        <option value="diamond">Алмаз</option>
-        <option value="water">Вода</option>
-        <option value="quartz">Кварц</option>
-        <option value="ruby">Рубин</option>
-    </select>
-    <br>
-    <label>Угол падения (°):</label>
-    <input type="number" id="angle" value="0" min="0" max="90">
-    <br>
-    <button onclick="calculate()">Рассчитать</button>
-
-    <div id="result"></div>
-    <img id="beam" src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Light_refraction_diagram.png" alt="Преломление света">
-</div>
-
-<script>
-    const refractiveIndices = {
-        glass: 1.5,
-        diamond: 2.42,
-        water: 1.33,
-        quartz: 1.54,
-        ruby: 1.77
-    };
-
-    function calculate() {
-        const material = document.getElementById("material").value;
-        const n2 = refractiveIndices[material];
-        const angleIncidence = parseFloat(document.getElementById("angle").value);
-        const n1 = 1; // воздух
-
-        let angleRad = angleIncidence * Math.PI / 180;
-        let sinRefraction = n1 / n2 * Math.sin(angleRad);
-
-        let resultText = "";
-
-        if (sinRefraction > 1) {
-            // Полное отражение
-            resultText = "Полное внутреннее отражение! Угол отражения = " + angleIncidence.toFixed(2) + "°";
-        } else {
-            let angleRefraction = Math.asin(sinRefraction) * 180 / Math.PI;
-            resultText = "Угол преломления: " + angleRefraction.toFixed(2) + "°";
-        }
-
-        document.getElementById("result").innerText = resultText;
-    }
-</script>
-
-</body>
-</html>
+<html>
+    <head>
+        <link rel="icon" href="https://efizika.ru/theme/image.php/adaptable/theme/1689332217/favicon" />
+	<title>150. Виртуальная лабораторная работа по физике "Определение показателя преломления вещества"</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" charset="utf-8">
+        <link rel="stylesheet" href="stylesheets/shared.css">
+        <link rel="stylesheet" href="stylesheets/7.css">
+    </head>
+    <body>
+        <div class="react-app-1280-720" id="app-7"></div>
+        <script src="javascripts/7.js"></script>
+    </body>
+</html> 
